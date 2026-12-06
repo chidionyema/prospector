@@ -33,7 +33,8 @@ export function resolveVariant(
 export const VARIANT_COOKIE = 'mumchimp.copy.variant';
 
 export function variantSetCookie(key: VariantKey): string {
-  return `${VARIANT_COOKIE}=${key}; Path=/; Max-Age=31536000; SameSite=Lax`;
+  const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+  return `${VARIANT_COOKIE}=${key}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
 }
 
 /** Append a Set-Cookie without wiping one already queued on this response. */
