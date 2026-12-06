@@ -1,0 +1,56 @@
+/* Public adaptation of the protected editorial preview (Prospector #870/871). */
+.hero {
+  --mint: #b7e1d4;
+  --display: Georgia, 'Times New Roman', serif;
+  background: radial-gradient(ellipse at 76% 48%, #2c4940, #14201e 59%);
+  color: #f6f7f1;
+  overflow: clip;
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(20px, 5vw, 72px);
+  max-width: 1160px;
+  margin: auto;
+  padding: clamp(28px, 5vw, 64px) 24px;
+}
+
+.hero h1 {
+  margin: 14px 0 0;
+  color: inherit;
+  font-size: clamp(40px, 5vw, 76px);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: 1.02;
+}
+
+.hero h1 em { color: var(--mint); font-family: var(--display); font-weight: 400; }
+.eyebrow { display: flex; gap: 10px; align-items: center; color: var(--mint); font-size: 11px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+.eyebrow span { width: 26px; height: 1px; background: var(--mint); }
+.heroLead { max-width: 48ch; margin-top: 14px; color: #c9d8d1; font-size: clamp(15px, 1.5vw, 19px); }
+.heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 20px; }
+.heroActions a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13px; font-weight: 700; }
+.hero a:focus-visible { outline: 3px solid #78e6c7; outline-offset: 4px; }
+.primaryAction { padding: 0 14px; color: #102622; background: var(--mint); }
+.primaryAction:hover { background: #d5f4e8; }
+.quietAction { border-bottom: 1px solid #829c90; color: #e3eae5; }
+.quietAction:hover { border-color: var(--mint); }
+.heroNote { margin-top: 14px; color: #c1d2c9; font-size: 12px; }
+.heroVisual { position: relative; display: grid; place-items: center; min-width: 0; padding: 12px 16px; }
+.coverBacking { position: absolute; inset: 11% 6% 4% 16%; border: 1px solid #779688; background: repeating-linear-gradient(135deg, #b7e1d41a 0 1px, transparent 1px 12px); transform: rotate(8deg); }
+.heroDocument { position: relative; display: flex; flex-direction: column; width: min(100%, 310px); aspect-ratio: 5 / 6; min-height: 190px; padding: 13px; color: #14201e; background: #e8eee7; box-shadow: 14px 22px 48px #0005; transform: rotate(-5deg); }
+.heroDocument:hover .documentBottom { text-decoration: underline; }
+.documentTop { font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.documentImage { position: relative; flex: 1; min-height: 85px; margin: 10px 0; overflow: hidden; background: #abc5b7; }
+.documentImage img { object-fit: cover; }
+.documentBottom { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font: 400 clamp(16px, 2.2vw, 25px)/1.1 var(--display); }
+.stickyLabel { position: absolute; right: -2%; bottom: 24%; padding: 12px; color: #172b23; background: #c3e5d4; box-shadow: 0 8px 22px #0003; transform: rotate(6deg); font: 400 17px/1.2 var(--display); pointer-events: none; }
+.stickyIndex { display: block; margin-bottom: 5px; font: 800 9px/1.2 system-ui, sans-serif; text-transform: uppercase; }
+
+@media (width <= 760px) {
+  .heroInner { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 26px 20px; }
+  .hero h1 { font-size: clamp(37px, 10vw, 56px); }
+  .heroVisual { display: none; }
+}
