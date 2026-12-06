@@ -23,7 +23,7 @@ export function EditorialHero({ featured }: { featured?: Pack }) {
             </Link>
             <Link className={styles.quietAction} href="/how-it-works">The method <span aria-hidden="true">↗</span></Link>
           </div>
-          <p className={styles.heroNote}>Research is evidence to assess, not a guarantee of results.</p>
+          <p className={styles.heroNote}>See the sources before you commit.</p>
         </div>
         <div className={styles.heroVisual}>
           <div className={styles.coverBacking} aria-hidden="true" />
