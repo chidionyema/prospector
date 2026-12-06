@@ -26,6 +26,7 @@ import { PackSpecimen } from '@/components/marketing/PackSpecimen';
 import { packsOnShelf } from '@/lib/summaryLint';
 // `LiveKillCard` is no longer imported here: its render site below the shelf was removed on
 // 2026-08-14 (see the record where it stood). The component is untouched and still used elsewhere.
+import { EditorialHero } from '@/components/marketing/EditorialHero';
 import { HeroEvidenceStrip } from '@/components/marketing/HeroEvidenceStrip';
 import HeroRatio from '@/components/marketing/HeroRatio';
 import TrustGuaranteesRow from '@/components/marketing/TrustGuaranteesRow';
@@ -133,6 +134,8 @@ interface HomeProps {
    *  now", which is a true statement about the business; an empty one we failed to fetch must
    *  not, and used to (see `lib/catalogCache.ts`). */
   catalogUnavailable: boolean;
+  /** Server-only rollback switch for the editorial treatment. */
+  editorialHero?: boolean;
   /** Homepage headline variant, resolved on the server so the h1 does not flash. a is the July line the founder called strong; b is the later line. First visit is half and half. */
   copyVariant?: VariantKey;
 }
@@ -1597,7 +1600,7 @@ function CatalogBrowser({
  * show the product.
  */
 
-export default function Home({ packs, stats, flags, initialState, market, currency, personalised, viewedIds, catalogUnavailable, copyVariant = 'a' }: HomeProps) {
+export default function Home({ packs, stats, flags, initialState, market, currency, personalised, viewedIds, catalogUnavailable, copyVariant = 'a', editorialHero = true }: HomeProps) {
   // The live "N live now" figure is rendered by <Heartbeat>, which takes `stats` directly, so the
   // duplicate `stats?.listed ?? packs.length` that used to sit here was computed and dropped.
   useCopyVariant();
@@ -1698,6 +1701,7 @@ export default function Home({ packs, stats, flags, initialState, market, curren
         )}
       />
 
+      {editorialHero ? <EditorialHero featured={featured} /> : (<>
       {/* 1. HERO, deliberately short enough that the shelf starts above the fold.
              It was 606px tall at 1280x720 (measured), which put the first pack card at y=1094:
              a storefront whose entire argument is "here is what survived" opened on an argument
@@ -1986,6 +1990,8 @@ export default function Home({ packs, stats, flags, initialState, market, curren
         </div>
         </div>
       </SectionBand>
+
+      </>)}
 
       {/* THE SOURCE STRIP (`mockups/index.html:304`, `.srcstrip`).
 
@@ -2435,6 +2441,7 @@ export const getServerSideProps: GetServerSideProps<HomeProps> = async (context)
      a filter path with a restart instead of a redeploy. `?ff=filterbar` overrides for one
      request. See `lib/flags.ts`. */
   const flags = resolveFlags(process.env, context.query);
+  const editorialHero = process.env.MUMCHIMP_EDITORIAL_HERO !== '0';
 
   const ua = context.req.headers['user-agent'];
   const picked = pickVisitorVariant(
@@ -2528,6 +2535,7 @@ export const getServerSideProps: GetServerSideProps<HomeProps> = async (context)
         viewedIds: recentlyViewedIds,
         catalogUnavailable: false,
         copyVariant,
+        editorialHero,
       },
     };
   }
@@ -2549,6 +2557,7 @@ export const getServerSideProps: GetServerSideProps<HomeProps> = async (context)
         viewedIds: recentlyViewedIds,
         catalogUnavailable: false,
         copyVariant,
+        editorialHero,
       },
     };
   } catch (error) {
@@ -2573,6 +2582,7 @@ export const getServerSideProps: GetServerSideProps<HomeProps> = async (context)
           viewedIds: recentlyViewedIds,
           catalogUnavailable: false,
           copyVariant,
+          editorialHero,
         },
       };
     }
@@ -2589,6 +2599,7 @@ export const getServerSideProps: GetServerSideProps<HomeProps> = async (context)
         viewedIds: recentlyViewedIds,
         catalogUnavailable: true,
         copyVariant,
+        editorialHero,
       },
     };
   }
