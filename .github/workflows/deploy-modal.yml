@@ -1,0 +1,60 @@
+# Automated Modal cloud release for Mumchimp (Store.Api + Store.Web).
+# Replaces the retired Fly.io deploy-web.yml / deploy-api.yml workflows deleted from main.
+# Uses the same SEED_MODAL_TOKEN_ID / SEED_MODAL_TOKEN_SECRET contract as idp kokoro-voice-release.yml.
+name: Deploy Mumchimp (Modal)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'store_platform/src/Store.Web/**'
+      - 'store_platform/src/Store.Api/**'
+      - 'store_platform/deploy/modal/**'
+      - '.github/workflows/deploy-modal.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-mumchimp-modal
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.SEED_MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.SEED_MODAL_TOKEN_SECRET }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Fail closed if Modal credentials are unprovisioned
+        run: |
+          set -euo pipefail
+          if [ -z "${MODAL_TOKEN_ID:-}" ] || [ -z "${MODAL_TOKEN_SECRET:-}" ]; then
+            echo "BLIND   mumchimp-deploy  SEED_MODAL_TOKEN_ID / SEED_MODAL_TOKEN_SECRET missing on chidionyema/prospector"
+            exit 2
+          fi
+
+      - name: Validate modal_app.py unit tests before deploy
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/modal-venv
+          /tmp/modal-venv/bin/pip install --quiet pytest modal
+          /tmp/modal-venv/bin/pytest -q store_platform/deploy/modal/test_modal_deploy.py
+
+      - name: Deploy Store.Api + Store.Web to Modal
+        run: |
+          set -euo pipefail
+          /tmp/modal-venv/bin/modal deploy store_platform/deploy/modal/modal_app.py
+
+      - name: Independent outside-in live health verification
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -A "curl/8.7.1" -o /tmp/mumchimp-health.json -w "%{http_code}" --max-time 15 https://mumchimp.com/api/health)
+          body=$(cat /tmp/mumchimp-health.json)
+          echo "GET https://mumchimp.com/api/health -> HTTP $code ($body)"
+          [ "$code" -eq 200 ]
+          grep -q '"status":"ok"' /tmp/mumchimp-health.json
