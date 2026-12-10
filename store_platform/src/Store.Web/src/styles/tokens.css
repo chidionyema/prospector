@@ -175,7 +175,7 @@
                                 carries a trace of blue, which is what keeps it from going brown
                                 against the warm paper. */
   --muted: #565B62;         /* --ink-2. Body copy, descriptions, nav. 6.54:1 on --bg. AA. */
-  --subtle: #8B9096;        /* --ink-3, the mockups' exact value. Tertiary text: meta rows, counts,
+  --subtle: #707478;        /* --ink-3, the mockups' exact value. Tertiary text: meta rows, counts,
                                NOTE, and it is a real cost: this measures 3.03:1 on --bg, so it is
                                below the 4.5:1 AA floor for body text and is only legal on the
                                large or non-essential text the mockups use it for. It was #707478

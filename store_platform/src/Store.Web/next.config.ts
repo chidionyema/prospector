@@ -67,6 +67,7 @@ const pitchHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   // Emit `.next/standalone` (minimal server.js + traced node_modules) for a small
   // production Docker image. The Dockerfile copies standalone + .next/static + public.
   output: "standalone",
