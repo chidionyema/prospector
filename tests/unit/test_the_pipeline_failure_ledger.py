@@ -52,6 +52,21 @@ class Mode(NamedTuple):
 
 LEDGER: tuple[Mode, ...] = (
     Mode(
+        "modal-deploy-unprovisioned-or-unadmitted",
+        "The Mumchimp Modal deploy (Store.Api + Store.Web) either runs without Modal "
+        "credentials — a half-release that fails midway after the storefront already changed — "
+        "or is created as a run the substrate cannot admit (2026-12-10: Actions minutes at "
+        "0/2000 with zero online runners produced runs that died at admission in 4-13s or hung "
+        "pending forever). deploy-modal.yml fails closed when SEED_MODAL_TOKEN_ID/SECRET are "
+        "unprovisioned, and the estate pre-push admission gate refuses pushes that would create "
+        "unadmittable runs. Proof simulates both gates; the Actions-oxygen key-holder is the "
+        "founder (billing) and the runner key-holder is OCI (estate-recovery).",
+        (".github/workflows/deploy-modal.yml",),
+        "tests/unit/test_a_workflow_a_bot_merge_can_never_start.py",
+        None,
+        None,
+    ),
+    Mode(
         "required-check-with-no-workflow",
         "A branch ruleset requires a status check whose workflow is missing, so every pull "
         "request is permanently blocked and no change can land. Prospector 2026-11-15: ruleset "

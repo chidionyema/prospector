@@ -229,6 +229,13 @@ jobs:
           gh workflow run k8s-manifests.yml --ref main || \
             echo "could not dispatch k8s-manifests.yml"
 
+          # Mumchimp (Modal): the deploy workflow keeps `push: branches: [main]` for human
+          # pushes, but a bot merge lands with GITHUB_TOKEN and GitHub starts NO workflow from
+          # one (#8415 gate: test_a_workflow_a_bot_merge_can_never_start). The merger is the
+          # starter. Fail-closed on unprovisioned Modal credentials is inside the workflow.
+          gh workflow run deploy-modal.yml --ref main || \
+            echo "could not dispatch deploy-modal.yml"
+
           # No deploy is dispatched here any more. The Fly deploy workflows were deleted on
           # 2026-08-26 (crew#203, founder ruling R1: never revive Fly). Production is OKE:
           # container-images.yml publishes the commit-tagged image and Flux rolls it out from
